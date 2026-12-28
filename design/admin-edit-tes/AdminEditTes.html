@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Jadwal Tes — Lingua Center – Unit Bahasa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cf7b979778ea5b02===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#064E3B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BEFEE3',
+        'on-primary-container': '#002117',
+        'primary-hover': '#003829',
+        'accent': '#D4A373',
+        'on-accent': '#2C1600',
+        'accent-container': '#FFEEE0',
+        'on-accent-container': '#2C1600',
+        'background': '#F5F7F4',
+        'on-background': '#1E293B',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-container-low': '#F5F7F4',
+        'surface-container': '#E9F3EC',
+        'on-surface-variant': '#3C475A',
+        'outline': '#57605C',
+        'outline-variant': '#DBE5DE',
+        'success': '#0B513D',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFEE3',
+        'on-success-container': '#002117',
+        'warning': '#7D562D',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEE0',
+        'on-warning-container': '#2C1600',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex">
+
+  <!-- Persistent Admin Sidebar -->
+  <aside class="w-64 shrink-0 bg-primary text-on-primary min-h-screen hidden lg:flex flex-col justify-between border-r-2 border-r-accent">
+    <div class="flex flex-col gap-lg p-lg">
+      <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-sm pb-md border-b border-primary-hover">
+        <div class="w-9 h-9 rounded bg-accent text-on-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-sm" class="font-headline text-title-sm text-on-primary leading-tight">Lingua Center</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent-container">Portal Admin</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi Administrator" class="flex flex-col gap-xs">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-sm px-md py-sm rounded text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="../admin-kelola-tes/AdminKelolaTes.html" class="flex items-center gap-sm px-md py-sm rounded bg-primary-hover text-accent-container border-l-2 border-accent font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_note</span>
+          <span data-design-text-token="label-lg">Kelola Jadwal Tes</span>
+        </a>
+        <a href="../admin-berita-pengumuman/AdminBeritaPengumuman.html" class="flex items-center gap-sm px-md py-sm rounded text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+          <span data-design-text-token="label-lg">Berita &amp; Pengumuman</span>
+        </a>
+        <a href="../beranda-desktop/BerandaDesktop.html" class="flex items-center gap-sm px-md py-sm rounded text-primary-container hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change mt-md border-t border-primary-hover pt-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
+          <span data-design-text-token="label-lg">Lihat Situs Publik</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-lg border-t border-primary-hover flex flex-col gap-sm">
+      <div class="flex items-center gap-sm">
+        <div class="w-9 h-9 rounded-full bg-primary-hover text-accent-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary">Dr. Ratna Wijaya</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary-container">Kepala Unit Bahasa</span>
+        </div>
+      </div>
+      <a href="../admin-login/AdminLogin.html" class="flex items-center gap-xs text-accent-container hover:underline font-label text-label-sm pt-xs">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-sm">Keluar Sesi</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-surface border-b border-outline-variant px-md lg:px-xl py-md flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <a href="../admin-kelola-tes/AdminKelolaTes.html" aria-label="Kembali ke daftar jadwal" class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center gap-xs">
+            <span class="w-6 h-0.5 bg-accent" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">Modul Jadwal Tes &amp; Tarif</span>
+          </div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Edit Jadwal Tes: LC-TFL-01</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Perbarui informasi jadwal, kuota, atau status ketersediaan sesi</p>
+        </div>
+      </div>
+      <span class="inline-flex items-center shrink-0 whitespace-nowrap px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+        <span data-design-text-token="label-sm">Status: Tersedia</span>
+      </span>
+    </header>
+
+    <main class="flex-1 p-md lg:p-xl">
+      <form action="../admin-kelola-tes/AdminKelolaTes.html" method="get" class="max-w-3xl bg-surface border border-outline-variant border-t-2 border-t-accent rounded-md p-lg lg:p-xl flex flex-col gap-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Jenis Tes Bahasa</span>
+            <select required class="w-full min-h-[44px] px-md py-sm bg-surface border border-outline-variant rounded font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="TOEFL Prediction" selected>TOEFL Prediction</option>
+              <option value="IELTS Preparation Test">IELTS Preparation Test</option>
+              <option value="TOEIC Prediction">TOEIC Prediction</option>
+              <option value="Tes Kemampuan Bahasa Inggris">Tes Kemampuan Bahasa Inggris</option>
+            </select>
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Nama Sesi / Gelombang</span>
+            <input type="text" required value="Gelombang I • Periode Mei 2026" class="w-full min-h-[44px] px-md py-sm bg-surface border border-outline-variant rounded font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-lg">
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Tanggal Pelaksanaan</span>
+            <input type="date" required value="2026-05-16" class="w-full min-h-[44px] px-md py-sm bg-surface border border-outline-variant rounded font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Waktu Mulai (WIB)</span>
+            <input type="time" required value="08:30" class="w-full min-h-[44px] px-md py-sm bg-surface border border-outline-variant rounded font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Batas Akhir Pendaftaran</span>
+            <input type="date" required value="2026-05-14" class="w-full min-h-[44px] px-md py-sm bg-surface border border-outline-variant rounded font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-lg">
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Lokasi Ruangan</span>
+            <input type="text" required value="Lab Bahasa Multimedia Lt. 2" class="w-full min-h-[44px] px-md py-sm bg-surface border border-outline-variant rounded font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Tarif (Rp)</span>
+            <input type="number" required value="150000" min="0" step="5000" class="w-full min-h-[44px] px-md py-sm bg-surface border border-outline-variant rounded font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Kuota Maksimal</span>
+            <input type="number" required value="40" min="1" class="w-full min-h-[44px] px-md py-sm bg-surface border border-outline-variant rounded font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Status Ketersediaan</span>
+          <select class="w-full min-h-[44px] px-md py-sm bg-surface border border-outline-variant rounded font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="Tersedia" selected>Tersedia</option>
+            <option value="Kuota Terbatas">Kuota Terbatas</option>
+            <option value="Penuh">Penuh</option>
+            <option value="Ditutup">Ditutup</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Deskripsi &amp; Ketentuan Peserta</span>
+          <textarea rows="4" class="w-full p-md bg-surface border border-outline-variant rounded font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">TOEFL Prediction merupakan tes evaluasi kemampuan bahasa Inggris berformat Institutional Testing Program (ITP) yang diselenggarakan secara resmi oleh Lingua Center – Unit Bahasa.</textarea>
+        </label>
+
+        <div class="pt-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-md">
+          <button type="button" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="inline-flex items-center justify-center gap-sm px-md py-sm min-h-[44px] shrink-0 whitespace-nowrap bg-error-container text-on-error-container rounded font-label text-label-lg hover:opacity-90">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            <span data-design-text-token="label-lg">Hapus Sesi</span>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-md">
+            <a href="../admin-kelola-tes/AdminKelolaTes.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-lg py-sm min-h-[44px] shrink-0 whitespace-nowrap bg-surface text-primary border-2 border-primary rounded font-label text-label-lg hover:bg-surface-container">
+              <span data-design-text-token="label-lg">Batal</span>
+            </a>
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] shrink-0 whitespace-nowrap bg-primary text-on-primary rounded font-label text-label-lg hover:bg-primary-hover">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">save</span>
+              <span data-design-text-token="label-lg">Simpan Perubahan</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+
+
+</body></html>

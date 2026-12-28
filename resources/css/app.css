@@ -1,0 +1,222 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+ * Token desain — sumber: design/ (Stitch) & docs/prompt-desain.md
+ * Deep Emerald #064E3B · Warm Gold #D4A373 · Ivory #F5F7F4
+ * White #FFFFFF · Dark Slate #1E293B
+ */
+@theme {
+    --color-primary: #064E3B;
+    --color-on-primary: #FFFFFF;
+    --color-primary-container: #BEFEE3;
+    --color-on-primary-container: #002117;
+    --color-primary-hover: #003829;
+
+    --color-accent: #D4A373;
+    --color-on-accent: #2C1600;
+    --color-accent-container: #FFEEE0;
+    --color-on-accent-container: #2C1600;
+
+    --color-background: #F5F7F4;
+    --color-on-background: #1E293B;
+
+    --color-surface: #FFFFFF;
+    --color-on-surface: #1E293B;
+    --color-surface-container-low: #F5F7F4;
+    --color-surface-container: #E9F3EC;
+    --color-on-surface-variant: #3C475A;
+
+    --color-outline: #57605C;
+    --color-outline-variant: #DBE5DE;
+
+    --color-success: #0B513D;
+    --color-on-success: #FFFFFF;
+    --color-success-container: #BEFEE3;
+    --color-on-success-container: #002117;
+
+    --color-warning: #7D562D;
+    --color-on-warning: #FFFFFF;
+    --color-warning-container: #FFEEE0;
+    --color-on-warning-container: #2C1600;
+
+    --color-error: #BA1A1A;
+    --color-on-error: #FFFFFF;
+    --color-error-container: #FFDAD6;
+    --color-on-error-container: #410002;
+
+    --font-display: 'Playfair Display', ui-serif, Georgia, serif;
+    --font-headline: 'Playfair Display', ui-serif, Georgia, serif;
+    --font-title: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-label: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+
+    --text-display-lg: 48px;
+    --text-display-lg--line-height: 56px;
+    --text-display-lg--letter-spacing: -0.5px;
+    --text-display-lg--font-weight: 700;
+
+    --text-display-lg-mobile: 32px;
+    --text-display-lg-mobile--line-height: 40px;
+    --text-display-lg-mobile--letter-spacing: -0.25px;
+    --text-display-lg-mobile--font-weight: 700;
+
+    --text-headline-lg: 36px;
+    --text-headline-lg--line-height: 44px;
+    --text-headline-lg--letter-spacing: -0.25px;
+    --text-headline-lg--font-weight: 700;
+
+    --text-headline-lg-mobile: 28px;
+    --text-headline-lg-mobile--line-height: 36px;
+    --text-headline-lg-mobile--letter-spacing: -0.2px;
+    --text-headline-lg-mobile--font-weight: 700;
+
+    --text-headline-md: 28px;
+    --text-headline-md--line-height: 36px;
+    --text-headline-md--font-weight: 600;
+
+    --text-headline-sm: 22px;
+    --text-headline-sm--line-height: 30px;
+    --text-headline-sm--font-weight: 600;
+
+    --text-title-lg: 20px;
+    --text-title-lg--line-height: 28px;
+    --text-title-lg--font-weight: 600;
+
+    --text-title-md: 16px;
+    --text-title-md--line-height: 24px;
+    --text-title-md--font-weight: 600;
+
+    --text-title-sm: 14px;
+    --text-title-sm--line-height: 20px;
+    --text-title-sm--letter-spacing: 0.1px;
+    --text-title-sm--font-weight: 600;
+
+    --text-body-lg: 16px;
+    --text-body-lg--line-height: 26px;
+
+    --text-body-md: 14px;
+    --text-body-md--line-height: 22px;
+
+    --text-body-sm: 12px;
+    --text-body-sm--line-height: 18px;
+    --text-body-sm--letter-spacing: 0.1px;
+
+    --text-label-lg: 14px;
+    --text-label-lg--line-height: 20px;
+    --text-label-lg--letter-spacing: 0.1px;
+    --text-label-lg--font-weight: 600;
+
+    --text-label-md: 12px;
+    --text-label-md--line-height: 16px;
+    --text-label-md--letter-spacing: 0.25px;
+    --text-label-md--font-weight: 600;
+
+    --text-label-sm: 12px;
+    --text-label-sm--line-height: 14px;
+    --text-label-sm--letter-spacing: 0.3px;
+    --text-label-sm--font-weight: 600;
+
+    --radius-sm: 4px;
+    --radius: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+
+/*
+ * Dasar tombol & kartu sebagai utility (bukan komponen biasa) agar kelas turunannya
+ * dapat memakai @apply — aturan Tailwind 4.
+ */
+@utility btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius);
+    padding: 0.5rem 1.5rem;
+    font-family: var(--font-label);
+    font-size: var(--text-label-lg);
+    line-height: var(--text-label-lg--line-height);
+    font-weight: var(--text-label-lg--font-weight);
+    letter-spacing: var(--text-label-lg--letter-spacing);
+    transition-property: color, background-color, border-color;
+    transition-duration: 150ms;
+    &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+
+@utility card {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-outline-variant);
+    background-color: var(--color-surface);
+}
+
+@layer components {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    .container-page {
+        @apply mx-auto w-full max-w-7xl px-4 lg:px-8;
+    }
+
+    .btn-primary {
+        @apply btn bg-primary text-on-primary hover:bg-primary-hover;
+    }
+
+    .btn-secondary {
+        @apply btn border-2 border-primary bg-surface text-primary hover:bg-surface-container;
+    }
+
+    .btn-danger {
+        @apply btn bg-error text-on-error hover:opacity-90;
+    }
+
+    .btn-ghost {
+        @apply btn bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-container;
+    }
+
+    .field-label {
+        @apply font-label text-label-md text-on-surface;
+    }
+
+    .field-input {
+        @apply min-h-11 w-full rounded border border-outline-variant bg-surface px-4 py-2 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/25 focus:outline-none disabled:bg-surface-container-low;
+    }
+
+    .field-error {
+        @apply mt-1 font-body text-body-sm text-error;
+    }
+
+    .card {
+        @apply rounded-md border border-outline-variant bg-surface;
+    }
+
+    .card-accent {
+        @apply card border-t-2 border-t-accent;
+    }
+
+    .section-title {
+        @apply font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface;
+    }
+
+    .eyebrow {
+        @apply flex items-center gap-2 font-label text-label-md uppercase tracking-wider text-primary;
+    }
+
+    .eyebrow::before {
+        content: '';
+        @apply block h-0.5 w-8 shrink-0 bg-accent;
+    }
+
+    .badge {
+        @apply inline-flex items-center rounded-full px-2 py-1 font-label text-label-sm;
+    }
+}

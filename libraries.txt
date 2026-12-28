@@ -1,0 +1,204 @@
+================================================================================
+LIBRARIES.TXT — Daftar Dependensi Proyek Portal Unit Bahasa
+================================================================================
+Proyek      : Portal Unit Bahasa (Lingua Center - Unit Bahasa)
+Mata kuliah : UAS Praktik IMK
+Mahasiswa   : Nisrina Tiara Mahardika - NIM C030325133 - Absen 27
+Program     : D3 Teknik Informatika - Semester III
+Dosen       : Arifin Noor Asyikin
+Dicatat     : 2026-12-28
+
+Catatan integritas:
+- Seluruh versi di bawah dibaca langsung dari composer.lock, composer.json,
+  dan package-lock.json yang ada di workspace (bukan dari ingatan).
+- Berkas ini TIDAK memuat kredensial, password, APP_KEY, atau API key apa pun.
+- Status: dokumentasi awal. Belum ada pengujian yang dijalankan.
+
+================================================================================
+A. RUNTIME ENVIRONMENT (terdeteksi di workstation)
+================================================================================
+PHP             : 8.4.1 (ZTS Visual C++ 2022 x64)
+Composer        : 2.11.4
+Node.js         : 24.19.0
+npm             : 11.17.0
+OS              : Windows (Laragon)
+
+Ekstensi PHP yang tersedia (terdeteksi via `php -m`):
+  PDO, pdo_mysql, pdo_pgsql, pdo_sqlite, mysqlnd, mysqli, pgsql, sqlite3,
+  mbstring, openssl, curl, gd, zip
+
+================================================================================
+B. COMPOSER — PACKAGE UTAMA (require)
+================================================================================
+php                     ^8.3     (runtime terpasang: 8.4.1)
+laravel/framework       ^13.17   (terpasang: v13.49.0)
+laravel/tinker          ^3.0     (terpasang: v3.2.0)
+
+--------------------------------------------------------------------------------
+C. COMPOSER — PACKAGE TRANSITIF (dari composer.lock, urut abjad)
+--------------------------------------------------------------------------------
+brick/math 1.0.0
+carbonphp/carbon-doctrine-types 3.2.1
+dflydev/dot-access-data v3.0.3
+doctrine/inflector 2.1.1
+doctrine/lexer 3.0.3
+dragonmantank/cron-expression v3.6.1
+egulias/email-validator 4.0.5
+fruitcake/php-cors v1.4.0
+graham-campbell/result-type v1.2.0
+guzzlehttp/guzzle 8.9.1
+guzzlehttp/promises 3.3.0
+guzzlehttp/psr7 3.8.0
+guzzlehttp/uri-template v2.0.1
+laravel/prompts v0.3.29
+laravel/serializable-closure v2.2.0
+league/commonmark 2.12.0
+league/config 1.2.0
+league/flysystem 3.36.0
+league/flysystem-local 3.35.3
+league/mime-type-detection 1.17.0
+league/uri 7.10.1
+league/uri-interfaces 7.10.1
+monolog/monolog 3.14.0
+nesbot/carbon 3.17.0
+nette/schema v1.4.0
+nette/utils v4.1.7
+nikic/php-parser v5.10.0
+nunomaduro/termwind v2.4.1
+phpoption/phpoption 1.10.0
+psr/clock 1.0.0
+psr/container 2.0.2
+psr/event-dispatcher 1.0.0
+psr/http-client 1.0.3
+psr/http-factory 1.1.0
+psr/http-message 2.0
+psr/log 3.0.2
+psr/simple-cache 3.0.0
+psy/psysh v0.12.24
+ramsey/collection 2.1.1
+ramsey/uuid 4.10.0
+symfony/clock v8.2.0
+symfony/console v8.2.2
+symfony/css-selector v8.2.1
+symfony/deprecation-contracts v3.8.1
+symfony/error-handler v8.2.2
+symfony/event-dispatcher v8.2.1
+symfony/event-dispatcher-contracts v3.8.1
+symfony/finder v8.2.2
+symfony/http-foundation v8.2.2
+symfony/http-kernel v8.2.2
+symfony/mailer v8.2.2
+symfony/mime v8.2.2
+symfony/polyfill-ctype v1.37.0
+symfony/polyfill-deepclone v1.44.1
+symfony/polyfill-intl-grapheme v1.44.1
+symfony/polyfill-intl-idn v1.43.0
+symfony/polyfill-intl-normalizer v1.43.0
+symfony/polyfill-mbstring v1.44.1
+symfony/polyfill-php80 v1.43.0
+symfony/polyfill-php82 v1.43.0
+symfony/polyfill-php84 v1.44.0
+symfony/polyfill-php85 v1.44.0
+symfony/polyfill-php86 v1.44.1
+symfony/polyfill-time v1.42.0
+symfony/process v8.2.2
+symfony/routing v8.2.2
+symfony/service-contracts v3.8.1
+symfony/string v8.2.2
+symfony/translation v8.2.2
+symfony/translation-contracts v3.8.1
+symfony/uid v8.2.1
+symfony/var-dumper v8.2.1
+tijsverkoyen/css-to-inline-styles v2.4.0
+vlucas/phpdotenv v5.8.1
+voku/portable-ascii 2.1.2
+
+--------------------------------------------------------------------------------
+D. COMPOSER — PACKAGE DEV (require-dev, versi terpasang)
+--------------------------------------------------------------------------------
+fakerphp/faker           ^1.23    -> v1.24.1
+laravel/pail             ^1.2.5   -> v1.3.0
+laravel/pao              ^1.0.6   -> v1.1.7
+laravel/pint             ^1.27    -> v1.33.0
+mockery/mockery          ^1.6     -> 1.6.15
+nunomaduro/collision     ^8.6     -> v8.10.0
+phpunit/phpunit          ^12.5.12 -> 12.5.51
+
+Transitif dev (dari composer.lock):
+filp/whoops 2.19.5
+hamcrest/hamcrest-php v3.0.0
+laravel/agent-detector v2.0.5
+phar-io/manifest 2.0.4
+phar-io/version 3.2.1
+phpunit/php-code-coverage 12.5.11
+phpunit/php-file-iterator 6.0.2
+phpunit/php-invoker 6.0.0
+phpunit/php-text-template 5.0.1
+phpunit/php-timer 8.0.0
+sebastian/cli-parser 4.2.1
+sebastian/comparator 7.1.9
+sebastian/complexity 5.0.1
+sebastian/diff 7.0.2
+sebastian/environment 8.1.2
+sebastian/exporter 7.0.3
+sebastian/global-state 8.0.5
+sebastian/lines-of-code 4.0.1
+sebastian/object-enumerator 7.0.0
+sebastian/object-reflector 5.0.0
+sebastian/recursion-context 7.0.1
+sebastian/type 6.0.4
+sebastian/version 6.0.2
+staabm/side-effects-detector 1.0.6
+theseer/tokenizer 2.0.1
+
+================================================================================
+E. NPM — PACKAGE LANGSUNG (package.json -> versi terpasang di lock)
+================================================================================
+dependencies:
+  alpinejs                 ^3.17.6  -> 3.17.6   (Alpine.js 3, interaktivitas UI)
+
+devDependencies:
+  @tailwindcss/vite        ^4.0.0   -> 4.3.5    (Tailwind CSS 4 + Vite)
+  tailwindcss              ^4.0.0   -> 4.3.5
+  vite                     ^8.0.0   -> 8.4.6    (build tool)
+  laravel-vite-plugin      ^3.1     -> 3.2.2
+  concurrently             ^10.0.3  -> 10.1.0
+
+optionalDependencies:
+  @laravel/multiplex        ^0.4.1   -> 0.4.6
+
+Package transitive npm (postcss, nanoid, lightningcss, rolldown, @tailwindcss/oxide,
+dll.) tercatat lengkap di `package-lock.json` — tidak diduplikasi di sini agar
+tidak ada risiko salah catat.
+
+================================================================================
+F. FONT & ASET DESAIN
+================================================================================
+Google Fonts:
+  Playfair Display   — judul / display
+  Plus Jakarta Sans  — teks & UI
+
+Palet warna (sumber: docs/prompt-desain.md):
+  Deep Emerald #064E3B | Warm Gold #D4A373 | Ivory #F5F7F4
+  White #FFFFFF | Dark Slate #1E293B
+
+================================================================================
+G. INFRASTRUKTUR & LAYANAN (rencana — belum dikonfigurasi/diuji)
+================================================================================
+MySQL lokal          — database pengembangan   : belum dikonfigurasi/diuji di sini
+PostgreSQL Supabase  — database produksi       : belum dikonfigurasi/diuji di sini
+Vercel               — hosting/deployment      : belum dikonfigurasi/diuji di sini
+Git                  — version control         : repo terbentuk, belum ada commit
+
+Kredensial koneksi & API key untuk layanan di atas HANYA disimpan di file .env
+(lokal, tidak di-commit) dan di pengaturan environment Vercel. Tidak dicatat di
+berkas ini maupun di dokumen lain.
+
+================================================================================
+H. CATATAN TAMBAHAN
+================================================================================
+1. Berkas ini diisi dari berkas lock yang ada di workspace. Bila dependensi
+   ditambah/diupgrade, perbarui bagian ini dan catat di docs/log-revisi.md.
+2. Jangan pernah menambahkan password, API key, atau token ke berkas ini.
+3. Belum ada pengujian instalasi yang dicatat (lihat docs/pengujian.md).
+================================================================================
