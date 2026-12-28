@@ -87,9 +87,20 @@ Data hasil seeder terverifikasi: `users 1 · language_tests 8 · news 5 · annou
 study_programs 5 · facilities 6 · institution_profiles 1 · director_messages 1 ·
 vision_missions 1`.
 
-Rincian per skenario ada di `docs/pengujian.md` (50 LULUS / 0 GAGAL / 7 BELUM DIUJI).
+Rincian per skenario ada di `docs/pengujian.md` (57 LULUS / 0 GAGAL / 10 BELUM DIUJI).
 
-## 4. Kendala & Penanganan
+## 4. Deployment ke Vercel (Docker + FrankenPHP)
+
+Konfigurasi deployment sudah dibuat di workspace: `Dockerfile` (multi-stage:
+frankenphp PHP 8.4 + `pdo_pgsql`, tahap aset Node 24, tahap `composer install --no-dev`),
+`Caddyfile` (document root `/app/public`, entry `public/index.php`),
+`.dockerignore` (tanpa `.env`), dan `vercel.json` (service container + rewrite catch-all),
+plus trusted proxy HTTPS di `bootstrap/app.php`. Pemeriksaan build lokal (composer validate,
+dry-run dependensi produksi, npm build, PHPUnit, Pint, parse `vercel.json`) **lulus**;
+`docker build` dan `vercel deploy --prod` **belum diuji** di mesin ini (Docker/CLI belum
+tersedia). Panduan lengkap: `docs/deployment.md`.
+
+## 5. Kendala & Penanganan
 
 1. **Env Supabase placeholder menimpa `.env`** — variabel environment level User Windows
    (`DB_CONNECTION=pgsql`, `DB_HOST=YOUR_SUPABASE_HOST...`) menang karena phpdotenv tidak
@@ -103,7 +114,7 @@ Rincian per skenario ada di `docs/pengujian.md` (50 LULUS / 0 GAGAL / 7 BELUM DI
 5. **PostgreSQL Supabase belum teruji** — kredensial belum tersedia (T-81, T-82 *Belum diuji*);
    seluruh migrasi memakai blueprint agar siap dijalankan tanpa perubahan.
 
-## 5. Cara Menjalankan
+## 6. Cara Menjalankan
 
 ```bash
 composer install
@@ -115,10 +126,11 @@ php artisan serve
 Login admin: `ADMIN_EMAIL` / `ADMIN_PASSWORD` pada `.env` (lihat `.env.example` untuk
 placeholder-nya; **jangan** isi kredensial asli ke file yang di-commit).
 
-## 6. Berkas Kunci
+## 7. Berkas Kunci
 
 | Lokasi | Isi |
 |---|---|
+| `Dockerfile`, `Caddyfile`, `.dockerignore`, `vercel.json` | Konfigurasi deployment Vercel (Docker + FrankenPHP) |
 | `database/migrations/` | 12 migrasi (kompatibel MySQL & PostgreSQL) |
 | `database/seeders/` | `AdminSeeder`, `ContentSeeder`, `DatabaseSeeder` |
 | `app/Models/` | 9 model Eloquent |

@@ -2,6 +2,8 @@
 # PHP 8.4 memenuhi syarat composer.json (php ^8.3). Ekstensi pdo_pgsql dipasang
 # untuk Supabase PostgreSQL; intl & zip dipakai oleh dependensi Laravel.
 # Diadaptasi dari panduan resmi Vercel: "Deploy Laravel on Vercel with Docker".
+# Urutan tahap: base → dependencies → assets → runtime (setiap tahap yang
+# dirujuk dengan COPY --from selalu didefinisikan lebih dulu).
 
 FROM dunglas/frankenphp:1-php8.4-bookworm AS base
 
@@ -9,20 +11,6 @@ RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
     && install-php-extensions intl zip pdo_pgsql
 
 WORKDIR /app
-
-# --- Tahap aset: npm ci + vite build (Tailwind CSS 4 + Alpine.js) ----------
-# Node 24 dipakai agar sama dengan lingkungan lokal yang terverifikasi (v24.19.0).
-FROM node:24-alpine AS assets
-
-WORKDIR /app
-
-COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
-
-COPY vite.config.js ./
-COPY resources ./resources
-COPY public ./public
-RUN npm run build
 
 # --- Tahap dependensi Composer (dev dependency tidak ikut ke produksi) -----
 FROM base AS dependencies
@@ -52,6 +40,24 @@ RUN mkdir -p \
         storage/app \
         bootstrap/cache \
     && composer dump-autoload --no-dev --classmap-authoritative
+
+# --- Tahap aset: npm ci + vite build (Tailwind CSS 4 + Alpine.js) ----------
+# Node 24 dipakai agar sama dengan lingkungan lokal yang terverifikasi (v24.19.0).
+FROM node:24-alpine AS assets
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+
+COPY vite.config.js ./
+COPY resources ./resources
+COPY public ./public
+# app.css merujuk view paginasi bawaan Laravel lewat @source; folder vendor tidak
+# masuk konteks build (.dockerignore), jadi disalin dari tahap dependencies agar
+# CSS produksi identik dengan build lokal (gaya link paginasi ikut tergenerasi).
+COPY --from=dependencies /app/vendor/laravel/framework/src/Illuminate/Pagination/resources/views ./vendor/laravel/framework/src/Illuminate/Pagination/resources/views
+RUN npm run build
 
 # --- Tahap runtime --------------------------------------------------------
 FROM base AS runtime

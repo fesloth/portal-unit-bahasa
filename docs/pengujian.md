@@ -136,6 +136,34 @@
 | T-91 | `vendor/bin/pint --test` | Bersih | LULUS | 2026-12-29 | `pint --test` → passed (sebelumnya 11 file diperbaiki lewat `vendor/bin/pint`) |
 | T-92 | `npm run build` | Sukses | LULUS | 2026-12-29 | Build sukses dalam 346 ms (lihat T-02) |
 
+### 3.10 Deployment ke Vercel (Docker + FrankenPHP)
+
+| ID | Langkah | Ekspektasi | Hasil Aktual | Tanggal | Keterangan/Bukti |
+|---|---|---|---|---|---|
+| T-100 | `composer validate --no-check-publish` | Manifest Composer valid dan lock sinkron | LULUS | 2026-12-29 | Output: `./composer.json is valid` |
+| T-101 | `composer install --no-dev --dry-run` (simulasi dependensi produksi di image) | Dependensi produksi bisa diselesaikan tanpa paket dev | LULUS | 2026-12-29 | Sukses; hanya penghapusan paket dev (mis. `fakerphp/faker`, `filp/whoops`) — 79 paket dibiarkan |
+| T-102 | `npm run build` (setara tahap `assets` Dockerfile) | Build aset sukses | LULUS | 2026-12-29 | CSS 44.84 kB (gzip 8.15), JS 53.44 kB (gzip 18.80), built in 493 ms |
+| T-103 | Parse `vercel.json` | JSON valid, berisi `services.app` + rewrite catch-all | LULUS | 2026-12-29 | `ConvertFrom-Json` sukses tanpa error |
+| T-104 | Cek keberadaan file deployment | `Dockerfile`, `Caddyfile`, `.dockerignore`, `vercel.json`, `composer.lock`, `package-lock.json`, `public/index.php` semuanya ada | LULUS | 2026-12-29 | Ketujuh file `Test-Path` = True |
+| T-105 | `php artisan test` setelah penambahan trusted proxy | Tetap lulus | LULUS | 2026-12-29 | 36 tests, 174 assertions, 0 gagal |
+| T-106 | `vendor/bin/pint --test` | Bersih | LULUS | 2026-12-29 | passed |
+| T-107 | `docker build -t portal-unit-bahasa .` | Image terbangun tanpa error | Belum diuji | — | Docker tidak terpasang di mesin pengujian |
+| T-108 | `npx vercel@latest deploy --prod` | Deployment produksi berhasil | Belum diuji | — | Vercel CLI/akun belum tersedia di mesin pengujian — **tidak diklaim berhasil** |
+| T-109 | Verifikasi pasca-deploy: `GET /up`, `/`, `/tes-bahasa`, `/login` pada domain Vercel | `/up` → 202; halaman → 200 atas HTTPS | Belum diuji | — | Mengikuti T-108 |
+
+### 3.11 Audit aset frontend & produksi (Tailwind 4 · Alpine.js · Vite)
+
+| ID | Langkah | Ekspektasi | Hasil Aktual | Tanggal | Keterangan/Bukti |
+|---|---|---|---|---|---|
+| T-110 | Periksa HTML production (`GET https://portal-unit-bahasa-five.vercel.app/`) | URL aset & link memakai `https://` | **GAGAL** | 2026-12-29 | Ditemukan `http://portal-unit-bahasa-five.vercel.app/build/assets/...` pada `<link rel="stylesheet">`, `<script>`, dan seluruh link navigasi → diblokir browser sebagai mixed content (akar masalah halaman polos). Penyebab: `bootstrap/app.php` ter-deploy tanpa `trustProxies`. Sudah diperbaiki (R-019); pengujian ulang = T-117 |
+| T-111 | `GET /build/assets/app-d2HHQS1Y.css` (aset dari manifest produksi) | 200, `text/css`, memuat token desain & utilitas Tailwind | LULUS | 2026-12-29 | 200 `text/css; charset=utf-8`; memuat `tailwindcss v4.3.5`, `--color-primary:#064e3b`, `--color-accent:#d4a373`, `.btn-primary`, `.container-page` (35.280 byte) |
+| T-112 | `GET /build/assets/app-CdGuk8vS.js` | 200, memuat Alpine.js | LULUS | 2026-12-29 | 200 `text/javascript`, 53.444 byte, memuat `alpinejs` dan `Alpine.start` |
+| T-113 | Periksa inisialisasi Alpine di seluruh workspace | Tepat satu `Alpine.start()`, tanpa CDN ganda | LULUS | 2026-12-29 | Hanya `resources/js/app.js`; ketiga layout (`app`, `admin`, `login`) memakai `@vite` tunggal; 0 referensi CDN Alpine (`cdn.jsdelivr`/`unpkg`) |
+| T-114 | Periksa kelas paginasi vendor di CSS produksi | `text-gray-700` dll. ikut tergenerasi (8 view memakai `->links()`) | **GAGAL** | 2026-12-29 | CSS produksi 35.280 byte TANPA `text-gray-700` (lokal 44.844 byte memuatnya) — tahap `assets` Dockerfile tidak memuat `vendor` yang dirujuk `@source`. Sudah diperbaiki (R-020); pengujian ulang = T-117 |
+| T-115 | `npm run build` + `composer test` + `vendor/bin/pint --test` setelah perbaikan | Semua sukses | LULUS | 2026-12-29 | Build CSS 44,84 kB · JS 53,44 kB (586 ms); **36 tests / 174 assertions lulus**; pint passed |
+| T-116 | Simulasi terisolasi tahap `assets` Dockerfile (hanya `resources`, `public`, `package*`, `vite.config.js`, + folder paginasi vendor) | Build sukses dan kelas paginasi tergenerasi | LULUS | 2026-12-29 | `npm ci` + `npm run build` sukses: CSS **40.121 byte** memuat `text-gray-700`; hash JS `app-CdGuk8vS.js` **identik** dengan produksi |
+| T-117 | Setelah push & deploy ulang: cek ulang HTML `/` dan CSS produksi | URL aset `https://` dan CSS memuat kelas paginasi | Belum diuji | — | Menunggu deployment ulang + pengujian online (lihat `docs/deployment.md` bagian 9.1) |
+
 ## 4. Ringkasan Hasil
 
 | Kategori | Lulus | Gagal | Belum diuji |
@@ -149,11 +177,16 @@
 | Keamanan | 5 | 0 | 0 |
 | Kompatibilitas DB | 1 | 0 | 2 |
 | Otomatisasi & build | 3 | 0 | 0 |
-| **Total** | **50** | **0** | **7** |
+| Deployment Vercel | 7 | 0 | 3 |
+| Audit aset frontend & produksi | 5 | 2 | 1 |
+| **Total** | **62** | **2** | **11** |
 
 > Angka di atas adalah jumlah skenario. Semua status LULUS berasal dari pengujian yang benar-benar
-> dijalankan pada 2026-12-29 (PHPUnit + HTTP request terhadap server lokal). Skenario responsivitas
-> dan Supabase dibiarkan **Belum diuji** karena belum dikerjakan.
+> dijalankan pada 2026-12-29 (PHPUnit + HTTP request terhadap server lokal maupun production).
+> Dua skenario **GAGAL** (T-110, T-114) adalah temuan audit pada production yang sudah
+> **diperbaiki di workspace** dan tercatat di `docs/log-revisi.md` (R-019, R-020) — pengujian
+> ulangnya menunggu deployment (T-117). Skenario responsivitas, Supabase, dan deploy ulang
+> dibiarkan **Belum diuji** karena belum dikerjakan.
 
 ## 5. Bukti & Tangkapan Layar (diisi aktual)
 
@@ -168,6 +201,14 @@
 | 2026-12-29 | T-90 | Perintah | `composer test` | 36 tests · 174 assertions · passed |
 | 2026-12-29 | T-91 | Perintah | `vendor/bin/pint --test` | passed |
 | 2026-12-29 | T-71, T-74 | Pencarian teks | `resources/views/**/*.blade.php` | 12 form POST ↔ 12 `@csrf`; 0 penggunaan `{!! !!}` |
+| 2026-12-29 | T-100, T-101 | Perintah | `composer validate` · `composer install --no-dev --dry-run` | Manifest valid; simulasi dependensi produksi sukses |
+| 2026-12-29 | T-103, T-104 | Perintah | parse `vercel.json` · `Test-Path` 7 file deployment | JSON valid; ketujuh file ada |
+| 2026-12-29 | T-105, T-106 | Perintah | `php artisan test` · `vendor/bin/pint --test` | 36 tests / 174 assertions passed; pint passed |
+| 2026-12-29 | T-110 | HTTP GET | `https://portal-unit-bahasa-five.vercel.app/` | HTML memakai `http://` untuk `<link>`, `<script>`, dan link navigasi (temuan) |
+| 2026-12-29 | T-111, T-112 | HTTP GET/HEAD | URL CSS & JS produksi | 200 `text/css` (35.280 byte) & 200 `text/javascript` (53.444 byte, Alpine lengkap) |
+| 2026-12-29 | T-114 | Pencarian teks | CSS produksi vs CSS lokal | `text-gray-700` tidak ada di produksi, ada di lokal |
+| 2026-12-29 | T-115 | Perintah | `npm run build` · `composer test` · `pint --test` | Build 44,84 kB + 53,44 kB; 36/36 lulus; pint passed |
+| 2026-12-29 | T-116 | Perintah | Simulasi terisolasi tahap `assets` Dockerfile | CSS 40.121 byte memuat `text-gray-700`; hash JS identik dengan produksi |
 | — | — | Tangkapan layar | — | **Belum ada** (lingkungan pengujian tanpa browser) |
 
 ## 6. Definisi Lulus

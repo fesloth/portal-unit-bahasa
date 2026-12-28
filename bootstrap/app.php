@@ -30,6 +30,14 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => EnsureUserIsAdmin::class,
         ]);
 
+        /*
+         * Aplikasi berjalan di kontainer di belakang edge proxy Vercel, jadi
+         * port lokal selalu HTTP. Percayai X-Forwarded-* agar Laravel membaca
+         * skema HTTPS asli: request()->isSecure() benar dan seluruh URL yang
+         * dihasilkan memakai https (termasuk cookie sesi & link navigasi).
+         */
+        $middleware->trustProxies(at: '*');
+
         $middleware->redirectGuestsTo('/login');
         $middleware->redirectUsersTo('/admin');
     })
