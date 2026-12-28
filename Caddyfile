@@ -1,0 +1,14 @@
+# FrankenPHP/Caddy untuk Portal Unit Bahasa di Vercel.
+# :{$PORT:80} mengikuti kontrak port Vercel (env PORT disuntikkan saat runtime);
+# tanpa ini kontainer bisa 502 karena mendengarkan port yang salah.
+# Document root diarahkan ke /app/public sehingga .env, source, dan storage
+# tidak pernah terlayani langsung. Semua rute aplikasi diteruskan ke
+# public/index.php (entry point Laravel).
+:{$PORT:80} {
+    root * /app/public
+    encode zstd gzip
+
+    php_server {
+        try_files {path} index.php
+    }
+}

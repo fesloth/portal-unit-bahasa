@@ -1,0 +1,30 @@
+# File yang tidak boleh masuk ke build image (terutama: TANPA .env/rahasia).
+.git
+.gitignore
+.gitattributes
+.env
+.env.*
+!.env.example
+node_modules
+vendor
+
+# Aset hasil build lokal — dibangun ulang di dalam image (tahap assets).
+public/build
+
+# Cache runtime lokal (dihasilkan ulang saat image dibangun).
+bootstrap/cache/*.php
+storage/logs
+storage/framework/cache/data
+storage/framework/sessions
+storage/framework/views
+storage/app
+database/database.sqlite
+
+# Bukan bagian dari aplikasi runtime.
+design
+docs
+tests
+phpunit.xml
+AGENTS.md
+CLAUDE.md
+README.md
